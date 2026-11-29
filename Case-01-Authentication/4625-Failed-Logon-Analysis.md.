@@ -32,3 +32,9 @@ Les noms d'utilisateurs, les noms de machines et certains identifiants présents
 Les valeurs **USER-01** et **HOST-01** sont des identifiants fictifs utilisés de manière cohérente dans ce rapport.
 
 Les informations techniques nécessaires à la compréhension de l'investigation ont été conservées.
+
+### Captures d'écran — Étape 1
+
+![Événement initial](SOC_4625_01_FROSTED_GITHUB.png)
+
+![Détails d'authentification](SOC_4625_02_FROSTED_GITHUB.png)
