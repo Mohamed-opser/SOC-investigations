@@ -1,36 +1,44 @@
-
-
 # SOC Investigations | Cybersecurity Portfolio
 
 ## About Me
+
 Junior SOC Analyst (L1) candidate focused on security monitoring, log analysis, alert triage, and incident investigation.
 
-This portfolio documents hands-on investigations performed in a personal lab using Splunk SIEM and Windows Sysmon telemetry.
+This portfolio documents hands-on security investigations conducted in a laboratory environment using Splunk SIEM and Windows Security Event Logs.
 
 ## Technical Skills
-- SIEM: Splunk, SPL queries and event correlation
-- Endpoint telemetry: Windows Sysmon and Windows Security Event Logs
-- Investigation: alert triage, process analysis, network activity and evidence collection
-- Reporting: investigation findings, verdicts and escalation recommendations
 
-## Investigation Portfolio
+- **SIEM:** Splunk Enterprise, SPL queries and event correlation.
+- **Windows Security:** Authentication events 4624/4625, LogonType, Status and SubStatus analysis.
+- **Investigation:** Alert triage, identification of pivots, scope definition and timeline reconstruction.
+- **Reporting:** Evidence analysis, technical verdicts and escalation assessment.
 
-| Case | Telemetry | Investigation Focus |
-|------|-----------|---------------------|
-| 01 | Sysmon Event ID 8 | Remote thread creation involving KeeFarce and KeePass |
-| 02 | Sysmon Event ID 10 | Suspicious process access to sensitive Windows processes |
-| 03 | Sysmon Event ID 3 | Multiple internal SMB connections from one endpoint |
-| 04 | Sysmon Event ID 7 | DLL loading activity involving conhost.exe |
+## Documented Investigation
 
-Detailed case reports, SPL queries and supporting evidence will be added progressively.
+### Case 01 — Windows Authentication Analysis (EventID 4625 / 4624)
+
+**Objective:** Investigate a failed Windows authentication and examine related security events.
+
+**Investigation process:**
+
+1. Identified the initial EventID 4625 and analyzed relevant fields.
+2. Used `stats count` to identify three events sharing the same `SubjectLogonId`.
+3. Applied `table` and `sort` to reconstruct the event timeline.
+4. Observed one failed authentication followed by two successful authentications within approximately four seconds.
+5. Expanded the search to the same host and user, identifying five events in total.
+6. Evaluated the evidence and limitations before determining the preliminary verdict.
+
+**Findings:** Temporal and contextual correlation observed. No sufficient evidence to confirm compromise or brute-force activity.
+
+**SOC L1 Decision:** Preliminary analysis closed without immediate escalation based on the available evidence. Further investigation may be required if additional suspicious indicators emerge.
 
 ## Investigation Methodology
-1. Identify the alert and relevant indicators.
-2. Define the investigation scope.
-3. Correlate events and reconstruct activity.
-4. Evaluate evidence and investigation limitations.
-5. Document findings and determine whether escalation is required.
+
+Alert Identification → Field Analysis → Scope Definition → Event Correlation → Evidence Assessment → Verdict → Decision / Action
 
 ## Disclaimer
-All investigations are based on personal lab exercises. Findings are documented according to the available evidence and do not represent professional SOC employment experience.
+
+This portfolio documents training investigations using laboratory data. Identifying information has been masked in the published screenshots.
+
+The investigations demonstrate practical learning activities and do not represent professional SOC employment experience.
   
